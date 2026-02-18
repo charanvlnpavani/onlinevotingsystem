@@ -1,0 +1,57 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<script src="js/bootstrap.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+    <script src="js/jquery.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+window.onload = function () {
+
+var chart = new CanvasJS.Chart("chartContainer", {
+	animationEnabled: true,
+	theme: "light2", // "light1", "light2", "dark1", "dark2"
+	title:{
+		text: "Voting System"
+	},
+	axisY: {
+		title: "Persons are Voted"
+	},
+	data: [{        
+		type: "column",  
+		showInLegend: true, 
+		legendMarkerColor: "grey",
+		legendText: "MMbbl = one million barrels",
+		dataPoints: [      
+			{ y: 100, label: "person1" },
+			{ y: 150,  label: "person2" },
+			{ y: 50,  label: "person3" },
+			{ y: 80,  label: "person4" },
+			
+		]
+	}]
+});
+chart.render();
+
+}
+</script>
+<style>
+	body{
+		background-color: black;
+		alignment-baseline: central;	
+	}
+</style>
+</head>
+
+<body >
+	
+  
+</p><br><br><br><br><br>
+<div id="chartContainer" style="height: 370px; max-width: 920px; margin: 0px auto;"></div>
+  
+<script src="graph.js"></script><br><br><br>
+<p align="center">
+  <a href="Admin_login.php" ><button type="button" class="btn btn-outline-info">Back</button></a></p>
+
+</body>
+</html>

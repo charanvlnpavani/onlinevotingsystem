@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>demo</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+
+</head>
+
+<body>
+
+<form id="myform" name="myform" method="post">
+   <p>Select a color:</p>
+   <label id="l_red"><input type="radio" id="r_red" name="color_name" value="red" />Red</label> (<label id="c_red">0</label>) | 
+   <label id="l_green"><input type="radio" id="r_green" name="color_name" value="green" />Green</label> (<label id="c_green">0</label>) | 
+   <label id="l_blue"><input type="radio" id="r_blue" name="color_name" value="blue" />Blue</label> (<label id="c_blue">0</label>) | 
+   <label id="l_black"><input type="radio" id="r_black" name="color_name" value="black" />Black</label> (<label id="c_black">0</label>)
+</form>
+
+</body>
+</html>
+<script>
+    var lastClicked = '';
+    function getTotals() {
+   // function to get click counts as JSON from helper page
+   // expects get_count.php to be in same directory level
+    
+   $.ajax({
+      type: "GET",
+      url: "get_count.php",
+      dataType: "json",
+      error: function(xhr, status, msg) {
+         alert("Failed to get click counts: " + msg);
+      }
+   })
+   .done(function(data) {
+      // loop through JSON variables, assign to count labels
+      $.each(data, function(key, value) {
+         var tmp = "#c_" + key;
+         $(tmp).text(value);
+      });
+   });
+}
+
+function processClick(obj) {
+   // function to increment click count via ajax
+   // expects increment_count.php to be in same directory level
+ 
+   if(lastClicked != obj.val()) { // don't count clicks on currently active radio button
+      lastClicked = obj.val(); // set currently clicked radio button to this one
+       
+      var qs = "color=" + obj.val(); // set query string value
+       
+      $.ajax({
+         type: "GET",
+         url: "increment_counter.php",
+         data: qs,
+         error: function(xhr, status, msg) {
+            alert("Failed to process click count: " + msg);
+         }
+      })
+      .done(function() {
+         getTotals(); // update totals on successful processing
+      });
+   }
+}
+
+$(document).ready(function() {
+   getTotals(); // get click totals on initial page load
+    
+   $(document).ready(function() {
+      // add click incrementing event handler to all radio buttons on page
+      $('input:radio').click(function() {
+         processClick($(this));
+      });
+   });
+});
+</script>

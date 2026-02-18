@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<?php
+if(!isset($error_message)) {
+if(!isset($_POST["gender"])) {
+$error_message = " All Fields are required";
+}
+}
+
+
+?>
+
+<html>
+<head>
+    <title>Voting System</title>
+</head>
+
+<body>
+<script src="js/bootstrap.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+    <script src="js/jquery.js"></script>
+    <style>
+        div{
+            margin: 20px;
+            padding: 20px;
+           
+        }
+        a{
+            color: white;
+            
+        }
+        body{
+            margin: 20px;
+            padding: 20px;
+        }
+        
+    </style>
+</head>
+
+<body >
+   <div>
+    <div class="btn-group">
+
+  <button type="button" class="btn btn-primary"><a href="addparties.php">Add Parties</a></button>
+  <button type="button" class="btn btn-primary"><a href="viewvote.php">View Vote</a></button>
+  <button type="button" class="btn btn-primary"><a href="logout.php">Logout</a></button>
+  
+  
+</div>
+
+    <div >
+<div style="overflow-x: auto;" >
+    <h1 align="center" style="color: red">Add Parties</h1>
+            <table  class="table table-bordered">
+                <tr>
+                    
+                    <th><h2><b>Contestant</b></h2></th>
+                    <th><h2><b>Voting</b></h2></th>
+                </tr>
+                <tr id="gender">
+                    <td><b>Person1</b></td>
+                    <td> <input type="radio" value="CSE" name="branch" ></input></td>
+                </tr>
+                <tr id="gender">
+                    <td><b>Person2</b></td>
+                    <td> <input type="radio" id="ece" name="branch" value="ece" ></input></td>
+                </tr>
+                <tr>
+                    <td><b>Person3</b></td>
+                    <td> <input type="radio" id="branch" name="branch" value="eee"  ></input></td>
+                </tr>
+                <tr>
+                    <td><b>Person4</b></td>
+                    <td> <input type="radio" id="branch" name="branch"  value="mech" ></input></td>
+                </tr>
+                <tr>
+                    <td><b>Person5</b></td>
+                    <td> <input type="radio" id="branch" name="branch" value="civil" ></input></td>
+                </tr>
+                    
+            </table>
+                   
+        </div>
+
+
+    </div>
+
+
+
+</body>
+</html>
